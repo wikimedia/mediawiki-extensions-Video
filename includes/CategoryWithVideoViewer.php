@@ -30,8 +30,14 @@ class CategoryWithVideoViewer extends CategoryViewer {
 
 	/** @inheritDoc */
 	public function getHTML() {
+		if ( version_compare( MW_VERSION, '1.44', '>=' ) ) {
+			$noGallery = $this->getOutput()->getOutputFlag( ParserOutputFlags::NO_GALLERY );
+		} else {
+			// @phan-suppress-next-line PhanUndeclaredMethod Removed function in compatibility wrapper
+			$noGallery = $this->getOutput()->getNoGallery();
+		}
 		$this->showGallery = $this->getConfig()->get( MainConfigNames::CategoryMagicGallery )
-			&& !$this->getOutput()->getOutputFlag( ParserOutputFlags::NO_GALLERY );
+			&& !$noGallery;
 
 		$this->clearCategoryState();
 		$this->doCategoryQuery();
@@ -110,39 +116,60 @@ class CategoryWithVideoViewer extends CategoryViewer {
 				$this->flip[$type] = true;
 			}
 
-			$res = $dbr->select(
-				[ 'page', 'categorylinks', 'category' ],
-				[ 'page_id', 'page_title', 'page_namespace', 'page_len',
-					'page_is_redirect', 'cl_sortkey', 'cat_id', 'cat_title',
-					'cat_subcats', 'cat_pages', 'cat_files',
-					'cl_sortkey_prefix', 'cl_collation' ],
-				array_merge( [ 'cl_to' => $this->getTitle()->getDBkey() ], $extraConds ),
-				__METHOD__,
-				[
-					'USE INDEX' => [ 'categorylinks' => 'cl_sortkey' ],
-					'LIMIT' => $this->limit + 1,
-					'ORDER BY' => $this->flip[$type] ? 'cl_sortkey DESC' : 'cl_sortkey',
-				],
-				[
-					'categorylinks' => [ 'INNER JOIN', 'cl_from = page_id' ],
-					'category' => [ 'LEFT JOIN', [
-						'cat_title = page_title',
-						'page_namespace' => NS_CATEGORY
-					] ]
-				]
-			);
+			if ( version_compare( MW_VERSION, '1.45', '<' ) ) {
+				$res = $dbr->select(
+					[ 'page', 'categorylinks', 'category' ],
+					[ 'page_id', 'page_title', 'page_namespace', 'page_len',
+						'page_is_redirect', 'cl_sortkey', 'cat_id', 'cat_title',
+						'cat_subcats', 'cat_pages', 'cat_files',
+						'cl_sortkey_prefix', 'cl_collation' ],
+					array_merge( [ 'cl_to' => $this->getTitle()->getDBkey() ], $extraConds ),
+					__METHOD__,
+					[
+						'USE INDEX' => [ 'categorylinks' => 'cl_sortkey' ],
+						'LIMIT' => $this->limit + 1,
+						'ORDER BY' => $this->flip[$type] ? 'cl_sortkey DESC' : 'cl_sortkey',
+					],
+					[
+						'categorylinks' => [ 'INNER JOIN', 'cl_from = page_id' ],
+						'category' => [ 'LEFT JOIN', [
+							'cat_title = page_title',
+							'page_namespace' => NS_CATEGORY
+						] ]
+					]
+				);
+			} else {
+				$res = $dbr->select(
+					[ 'page', 'categorylinks', 'category', 'linktarget' ],
+					[
+						'page_id', 'page_title', 'page_namespace', 'page_len',
+						'page_is_redirect', 'cl_sortkey', 'cat_id', 'cat_title',
+						'cat_subcats', 'cat_pages', 'cat_files',
+						'cl_sortkey_prefix', 'cl_target_id',
+						'lt_id', 'lt_title'
+					],
+					array_merge( [ 'lt_title' => $this->getTitle()->getDBkey() ], $extraConds ),
+					__METHOD__,
+					[
+						'USE INDEX' => [ 'categorylinks' => 'cl_sortkey' ],
+						'LIMIT' => $this->limit + 1,
+						'ORDER BY' => $this->flip[$type] ? 'cl_sortkey DESC' : 'cl_sortkey',
+					],
+					[
+						'categorylinks' => [ 'INNER JOIN', 'cl_from = page_id' ],
+						'category' => [ 'LEFT JOIN', [
+							'cat_title = page_title',
+							'page_namespace' => NS_CATEGORY
+						] ],
+						'linktarget' => [ 'INNER JOIN', 'cl_target_id = lt_id' ]
+					]
+				);
+			}
 
 			$count = 0;
 			foreach ( $res as $row ) {
 				$title = Title::newFromRow( $row );
-				if ( $row->cl_collation === '' ) {
-					// Hack to make sure that while updating from 1.16 schema
-					// and db is inconsistent, that the sky doesn't fall.
-					// See r83544. Could perhaps be removed in a couple decades...
-					$humanSortkey = $row->cl_sortkey;
-				} else {
-					$humanSortkey = $title->getCategorySortkey( $row->cl_sortkey_prefix );
-				}
+				$humanSortkey = $title->getCategorySortkey( $row->cl_sortkey_prefix );
 
 				if ( ++$count > $this->limit ) {
 					# We've reached the one extra which shows that there

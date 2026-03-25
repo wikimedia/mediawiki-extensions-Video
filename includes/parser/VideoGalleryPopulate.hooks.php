@@ -59,20 +59,46 @@ class VideoGalleryPopulateHooks {
 		}
 
 		$dbr = MediaWikiServices::getInstance()->getConnectionProvider()->getReplicaDatabase();
-		$res = $dbr->select(
-			[ 'page', 'categorylinks' ],
-			'page_title',
-			[
-				'cl_to' => [
-					$category_title->getDBkey(),
-					$category_title_secondary->getDBkey()
+		if ( version_compare( MW_VERSION, '1.45', '<' ) ) {
+			$res = $dbr->select(
+				[ 'page', 'categorylinks' ],
+				'page_title',
+				[
+					'cl_to' => [
+						$category_title->getDBkey(),
+						$category_title_secondary->getDBkey()
+					],
+					'page_namespace' => NS_VIDEO
 				],
-				'page_namespace' => NS_VIDEO
-			],
-			__METHOD__,
-			$params,
-			[ 'categorylinks' => [ 'INNER JOIN', 'cl_from = page_id' ] ]
-		);
+				__METHOD__,
+				$params,
+				[ 'categorylinks' => [ 'INNER JOIN', 'cl_from = page_id' ] ]
+			);
+		} else {
+			$res = $dbr->select(
+				[ 'page', 'categorylinks', 'linktarget' ],
+				[ 'page_title', 'cl_target_id', 'lt_id', 'lt_title' ],
+				[
+					// @todo FIXME/CHECKME:
+					// 1) do we also need 'lt_namespace' here to be set to something? And if so, what
+					// should it be set to; 'lt_namespace' => NS_CATEGORY maybe?
+					// 2) neither $category_title or $category_title_secondary are defined in a certain NS;
+					// they should probably be using Title#makeTitle/makeTitleSafe instead of #newFromText
+					// and define a certain NS (which, I guess, oughta be NS_CATEGORY)
+					'lt_title' => [
+						$category_title->getDBkey(),
+						$category_title_secondary->getDBkey()
+					],
+					'page_namespace' => NS_VIDEO
+				],
+				__METHOD__,
+				$params,
+				[
+					'categorylinks' => [ 'INNER JOIN', 'cl_from = page_id' ],
+					'linktarget' => [ 'INNER JOIN', 'cl_target_id = lt_id' ]
+				]
+			);
+		}
 
 		$gallery = new VideoGallery();
 		$gallery->setShowFilename( true );

@@ -148,7 +148,6 @@ class SpecialUndeleteWithVideoSupport extends SpecialPage {
 		if ( version_compare( MW_VERSION, '1.46', '>=' ) ) {
 			parent::__construct( 'Undelete' );
 		} else {
-			// @phan-suppress-next-line PhanParamTooMany Compat with earlier versions
 			parent::__construct( 'Undelete', 'deletedhistory' );
 		}
 		$this->localRepo = $repoGroup->getLocalRepo();

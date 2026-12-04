@@ -286,14 +286,6 @@ class Video {
 			$this->exists = true;
 		}
 
-		$stats = $services->getStatsdDataFactory();
-		if ( $this->dataLoaded ) {
-			wfDebug( "Loaded Video:{$this->name} from cache\n" );
-			$stats->increment( 'video_cache_hit' );
-		} else {
-			$stats->increment( 'video_cache_miss' );
-		}
-
 		return $this->dataLoaded;
 	}
 

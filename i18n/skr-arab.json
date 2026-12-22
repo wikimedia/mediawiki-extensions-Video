@@ -1,17 +1,49 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"video-desc": "معاون سائٹس تے ایمبیڈ تھیوݨ آلے میڈیا کیتے نویں ویڈیو ناں جاہ دی اجازت ݙیندا ہے",
 	"addvideo": "ویڈیو شامل کرو",
 	"newvideos": "نویاں ویڈیو",
+	"unusedvideos": "غیر ورتیاں ویڈیوز",
+	"video-upload-new-version": "ایں ویڈیو دا نواں ورژن اپ لوڈ کرو",
+	"video-newvideos-showfrom": "$2، $1 توں شروع تھیوݨ آلیاں نویاں ویڈیوز ݙکھاؤ",
+	"video-newvideos-list-text": "ہیٹھاں '''$1''' {{PLURAL:$1|ویڈیو}} دی فہرست ہے۔",
+	"video-addvideo-watchlist": "اے ویڈیو میݙی ݙیکھ بھال فہرست وچ شامل کرو",
 	"video-addvideo-title": "ویڈیو شامل کرو",
+	"video-addvideo-dest": "$1 کیتے ویڈیو شامل کرو",
 	"video-addvideo-button": "ویڈیو شامل کرو",
+	"video-addvideo-invalidcode": "جیڑھا کوڈ یا URL تساں چسپاں کیتا ہے او درست کائنی۔ مہربانی کر کے دوبارہ کوشش کرو",
+	"video-addvideo-exists": "تہاݙی ویڈیو دا عنوان پہلے ای موجود ہے۔ مہربانی کر کے ویڈیو کیتے ٻیا عنوان چݨو",
 	"video-addvideo-title-label": "ویڈیو دا عنوان:",
+	"video-addvideo-embed-label": "ایمبیڈ کوڈ یا URL:",
 	"video-no-videos": "کوئی نویاں ویڈیو کائنی۔",
 	"log-name-video": "ویڈیو لاڳ",
+	"log-description-video": "ایہہ شامل کیتیاں ڳئیاں ویڈیوز تے موجود ویڈیوز دیاں تازہ کاریاں دی لاگ ہے۔",
+	"logentry-video-add": "$1 ویڈیو $3 شامل کیتی",
+	"logentry-video-update": "$1 ویڈیو $3 تازہ کیتی",
+	"category-video-header": "کیٹیگری \"$1\" وچ ویڈیو",
+	"category-video-count": "ایں کیٹیگری وچ {{PLURAL:$1|ہک ویڈیو ہے|$1 ویڈیو ہِن}}۔",
 	"video-novideo-linktext": "شامل کرو",
+	"video-novideo": "ایں ناں دی کوئی ویڈیو موجود کائنی، تساں $1 کر سڳدے او۔",
+	"video-embed": "ایمبیڈ",
+	"video-history": "ویڈیو تریخ",
+	"video-revert": "واپس",
+	"video-histlegend": "وضاحت: ({{int:cur}}) = اے موجودہ ویڈیو ہے، ({{int:video-revert}}) = ایں پراݨے ورژن تے واپس ونڄو۔\n<br /><i>اوں تاریخ تے ویڈیو URL ݙیکھݨ کیتے تاریخ تے کلک کرو</i>.",
+	"video-revert-success": "پراݨے ورژن تے واپس کیتا ڳیا۔",
+	"video-revert-legend": "ویڈیو واپس کرو",
+	"video-revert-intro": "تساں ویڈیو '''[[:{{ns:video}}:$1|$1]]''' کوں [$4 $3، $2 دے ورژن] تے واپس کرݨ آلے او۔",
 	"video-category-name": "ویڈیو",
-	"video-showhidebots": "($1 بوٹ)"
+	"video-links": "ویڈیو لنکس",
+	"video-links-to-video": "ہیٹھلے {{PLURAL:$1|ورقہ|ورقے}} ایں ویڈیو نال لنک کریندے ہن:",
+	"video-no-links-to-video": "ایجھے کوئی ورقے کائنی جیڑھے ایں ویڈیو نال لنک کریندے ہوون۔",
+	"video-more-links-to-video": "ایں ویڈیو کیتے [[Special:WhatLinksHere/$1|ٻئے لنکس]] ݙیکھو۔",
+	"video-showhidebots": "($1 بوٹ)",
+	"action-addvideo": "ٻاہرلیاں سروساں توں سائٹ وچ ویڈیو رلاؤ",
+	"right-addvideo": "ٻاہرلیاں خدمتاں توں سائٹ وچ ویڈیو شامل کرو",
+	"video-hidebots": "بوٹس دیاں اپ لوڈ لکاؤ",
+	"unusedvideos-summary": "ہیٹھلیاں ویڈیوز وکی وچ شامل کیتیاں ڳیاں ہن پر کہیں ورقے تے ورتیاں کائنی ڳیاں۔"
 }

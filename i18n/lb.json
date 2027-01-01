@@ -21,6 +21,7 @@
 	"logentry-video-add": "$1 huet de Video $3 dobäi gesat",
 	"logentry-video-update": "$1 huet de Video $3 aktualiséiert",
 	"category-video-header": "Videoen an der Kategorie \"$1\"",
+	"category-video-count": "Et gëtt {{PLURAL:$1|ee Video|$1 Videoen}} an dëser Kategorie.",
 	"video-novideo-linktext": "derbäisetzen",
 	"video-novideo": "Et gëtt kee Video mat deem Numm, Dir kënnt en $1.",
 	"video-embed": "Abannen",
